@@ -23,6 +23,7 @@ const RELATED = {
   "aviator-signals-prediction-bots": ["who-checks-a-slots-rng-is-fair", "how-to-verify-casino-license", "what-is-the-house-edge"],
   "baccarat-basic-strategy": ["what-is-the-house-edge", "blackjack-basic-strategy", "european-vs-american-roulette"],
   "big-bass-bonanza-rtp": ["what-is-rtp", "gates-of-olympus-rtp", "high-vs-low-volatility-slots"],
+  "el-nino-lottery-odds": ["what-is-the-house-edge", "what-is-rtp", "slot-machine-myths-hot-cold-streaks"],
   "craps-for-beginners-best-bets": ["what-is-the-house-edge", "baccarat-basic-strategy", "slots-vs-table-games-odds"],
   "deposit-limits-and-self-exclusion-tools": ["bankroll-management-101", "how-to-verify-casino-license", "slot-machine-myths-hot-cold-streaks"],
   "gates-of-olympus-rtp": ["sweet-bonanza-rtp", "sugar-rush-rtp", "high-vs-low-volatility-slots"],
