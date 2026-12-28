@@ -165,6 +165,7 @@
   .article-body h2{font-size:24px; color:var(--cream); margin:40px 0 16px;}
   .article-body p{margin-bottom:20px;}
   .article-body img{width:100%; margin:32px 0; border:1px solid var(--hairline);}
+  .article-body p a:not([class]), .article-body li a:not([class]){color:var(--gold); text-decoration:underline; text-underline-offset:3px;}
   .article-body table{width:100%; border-collapse:collapse; margin:28px 0; font-size:14px;}
   .article-body th, .article-body td{border:1px solid var(--hairline); padding:10px 14px; text-align:left;}
   .article-body th{color:var(--gold-light); font-weight:600;}
