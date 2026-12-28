@@ -120,11 +120,13 @@ class GeoStrip {
 
 // Inyecta un botón flotante de Telegram al final del <body> de cada página.
 class TelegramFloat {
-  constructor(es) {
-    this.es = es;
+  constructor(lang) {
+    this.lang = lang;
+    this.es = lang === "es";
+    this.pt = lang === "pt";
   }
   element(el) {
-    const label = this.es ? "Únete a Telegram" : "Join Telegram";
+    const label = this.pt ? "Entre no Telegram" : this.es ? "Únete a Telegram" : "Join Telegram";
     const btn =
       '<a href="https://t.me/lajugadasegura00" target="_blank" rel="noopener"' +
       ' aria-label="Telegram"' +
@@ -144,18 +146,22 @@ class TelegramFloat {
 // Inyecta un pop-up de verificación de edad (18+) al principio del <body>.
 // Se muestra una vez por visitante; la aceptación se recuerda en localStorage.
 class AgeGate {
-  constructor(es) {
-    this.es = es;
+  constructor(lang) {
+    this.lang = lang;
+    this.es = lang === "es";
+    this.pt = lang === "pt";
   }
   element(el) {
-    const es = this.es;
-    const title = es ? "¿Eres mayor de edad?" : "Are you of legal age?";
-    const body = es
+    const es = this.es, pt = this.pt;
+    const title = pt ? "Você é maior de idade?" : es ? "¿Eres mayor de edad?" : "Are you of legal age?";
+    const body = pt
+      ? "Este site traz informações sobre jogos e apostas e é só para adultos. Você precisa ter 18 anos ou mais (ou a idade legal no seu país) para entrar."
+      : es
       ? "Esta web contiene información sobre juego y apuestas y está dirigida exclusivamente a personas adultas. Debes tener 18 años o más (o la edad legal en tu país) para entrar."
       : "This website contains information about gambling and betting and is intended for adults only. You must be 18 or older (or the legal age in your country) to enter.";
-    const enter = es ? "Tengo 18 años o más — Entrar" : "I am 18 or older — Enter";
-    const leave = es ? "Salir" : "Leave";
-    const rg = es ? "Juega con responsabilidad." : "Please gamble responsibly.";
+    const enter = pt ? "Tenho 18 anos ou mais — Entrar" : es ? "Tengo 18 años o más — Entrar" : "I am 18 or older — Enter";
+    const leave = pt ? "Sair" : es ? "Salir" : "Leave";
+    const rg = pt ? "Jogue com responsabilidade." : es ? "Juega con responsabilidad." : "Please gamble responsibly.";
     const g =
       '<div id="lgs-agegate" role="dialog" aria-modal="true" aria-labelledby="lgs-age-title" style="position:fixed;inset:0;z-index:100000;' +
       "background:rgba(5,4,3,.94);display:flex;align-items:center;justify-content:center;" +
@@ -204,11 +210,16 @@ class SlotsToken {
 // Sustituye el menú de navegación por uno unificado (mismas secciones en todas
 // las páginas), con rutas absolutas para que funcione a cualquier profundidad.
 class NavInject {
-  constructor(es) {
-    this.es = es;
+  constructor(lang) {
+    this.lang = lang;
+    this.es = lang === "es";
+    this.pt = lang === "pt";
   }
   element(el) {
-    const items = this.es
+    const items = this.pt
+      ? '<li><a href="/pt/">Início</a></li>' +
+        '<li><a href="/pt/blog/tabela-de-blackjack">Tabela de blackjack</a></li>'
+      : this.es
       ? '<li><a href="/es/">Inicio</a></li>' +
         '<li><a href="/es/slots/">Slots gratis</a></li>' +
         '<li><a href="/es/premios/">Mayores premios</a></li>' +
@@ -236,14 +247,18 @@ class MobileMenu {
 // Panel lateral (drawer) con el menú completo, inyectado en el body. La
 // hamburguesa lo abre; el fondo oscuro, la X o pulsar un enlace lo cierra.
 class MobileDrawer {
-  constructor(es) {
-    this.es = es;
+  constructor(lang) {
+    this.lang = lang;
+    this.es = lang === "es";
+    this.pt = lang === "pt";
   }
   element(el) {
-    const items = this.es
+    const items = this.pt
+      ? '<a href="/pt/">Início</a><a href="/pt/blog/tabela-de-blackjack">Tabela de blackjack</a>'
+      : this.es
       ? '<a href="/es/">Inicio</a><a href="/es/slots/">Slots gratis</a><a href="/es/premios/">Mayores premios</a><a href="/es/blog/">Blog</a><a href="/es/#normativa">Juego responsable</a>'
       : '<a href="/">Home</a><a href="/slots/">Free slots</a><a href="/wins/">Big wins</a><a href="/blog/">Blog</a><a href="/#normativa">Responsible play</a>';
-    const close = this.es ? "Cerrar" : "Close";
+    const close = this.pt ? "Fechar" : this.es ? "Cerrar" : "Close";
     const html =
       '<div id="lgs-drawer-overlay" class="lgs-drawer-overlay"></div>' +
       '<aside id="lgs-drawer" class="lgs-drawer" aria-hidden="true">' +
@@ -445,13 +460,13 @@ export default {
     if (contentType.includes("text/html")) {
       let rewriter = new HTMLRewriter();
       if (!path.startsWith("/admin")) {
-        const esLang = path.startsWith("/es/");
+        const lang = path.startsWith("/pt/") ? "pt" : path.startsWith("/es/") ? "es" : "en";
         rewriter = rewriter
-          .on("header nav ul", new NavInject(esLang))
+          .on("header nav ul", new NavInject(lang))
           .on("header .nav", new MobileMenu())
-          .on("body", new MobileDrawer(esLang))
-          .on("body", new AgeGate(esLang))
-          .on("body", new TelegramFloat(esLang));
+          .on("body", new MobileDrawer(lang))
+          .on("body", new AgeGate(lang))
+          .on("body", new TelegramFloat(lang));
       }
       if ((path.startsWith("/slots") || path.startsWith("/es/slots")) && env.SLOTSLAUNCH_TOKEN) {
         rewriter = rewriter.on("head", new SlotsToken(env.SLOTSLAUNCH_TOKEN));

@@ -11,7 +11,7 @@
   }
   function formatDate(ts, lang) {
     const d = new Date(ts);
-    return d.toLocaleDateString(lang === "es" ? "es-ES" : "en-US", {
+    return d.toLocaleDateString(lang === "pt" ? "pt-BR" : lang === "es" ? "es-ES" : "en-US", {
       year: "numeric", month: "short", day: "numeric",
     });
   }
@@ -19,7 +19,12 @@
   document.querySelectorAll("[data-comments-slug]").forEach(function (root) {
     const slug = root.getAttribute("data-comments-slug");
     const lang = root.getAttribute("data-comments-lang") || "en";
-    const strings = lang === "es" ? {
+    const strings = lang === "pt" ? {
+      namePh: "Seu nome", textPh: "Escreva seu comentário…",
+      submit: "Enviar comentário", pending: "Obrigado! Seu comentário aparecerá após a revisão.",
+      error: "Não foi possível enviar. Tente de novo.", empty: "Ainda não há comentários. Seja o primeiro.",
+      loading: "Carregando comentários…",
+    } : lang === "es" ? {
       namePh: "Tu nombre", textPh: "Escribe tu comentario…",
       submit: "Enviar comentario", pending: "Gracias — tu comentario quedará visible tras revisión.",
       error: "No se pudo enviar. Inténtalo de nuevo.", empty: "Todavía no hay comentarios. Sé el primero.",

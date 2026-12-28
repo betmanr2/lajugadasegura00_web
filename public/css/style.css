@@ -147,7 +147,8 @@
     .hero h1{font-size:30px;}
     .hero-copy{font-size:15px;}
     .hero-cta{flex-direction:column; align-items:stretch;}
-    .brand-name{font-size:15px;}
+    .brand-name{font-size:13px; white-space:nowrap;}
+    .lang-switch a{padding:8px 9px !important;}
     .trust ul{gap:20px 28px;}
     .footer-top{flex-direction:column; text-align:center;}
     .post-side .post-card{flex-direction:column;}
