@@ -399,6 +399,26 @@ async function handleAdminAction(request, env, action) {
   return json({ ok: true });
 }
 
+// Responde 206 a "Range: bytes=a-b", que los archivos estáticos no admiten.
+async function withRange(request, response) {
+  if (response.status !== 200) return response;
+  const headers = new Headers(response.headers);
+  headers.set("accept-ranges", "bytes");
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") || "");
+  if (request.method !== "GET" || !m || (!m[1] && !m[2]))
+    return new Response(response.body, { status: 200, headers });
+  const data = await response.arrayBuffer();
+  const size = data.byteLength;
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start > end) {
+    return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
+  }
+  headers.set("content-range", `bytes ${start}-${end}/${size}`);
+  headers.set("content-length", String(end - start + 1));
+  return new Response(data.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -476,6 +496,9 @@ export default {
       }
       return rewriter.transform(response);
     }
+
+    // iPhone solo reproduce vídeo si el servidor admite peticiones por partes.
+    if (path.endsWith(".mp4")) return withRange(request, response);
 
     return response;
   },

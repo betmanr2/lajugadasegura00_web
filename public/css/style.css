@@ -215,6 +215,12 @@
   .article-body .bt-score{margin:18px 0 0; font-size:15px;}
   .article-body .bt-keys{margin:6px 0 0; font-size:13px; color:var(--muted);}
   @media (max-width:560px){.bt{padding:16px;} .bt-acts{grid-template-columns:1fr 1fr;} .bt-keys{display:none;} body:has(.bt) > a[aria-label="Telegram"]{display:none !important;}}
+  .clips{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:0 0 28px;}
+  .clips figure{margin:0;}
+  .clips video{width:100%; height:auto; aspect-ratio:9/16; display:block; background:#0D0A08; border-radius:10px;}
+  .clips figcaption{font-size:14px; line-height:1.45; margin-top:10px;}
+  .clips summary{cursor:pointer; color:var(--gold); margin-top:6px;}
+  @media (max-width:560px){.clips{grid-template-columns:repeat(3,72%); overflow-x:auto; padding-bottom:10px; scroll-snap-type:x proximity;} .clips figure{scroll-snap-align:start;}}
   .rg-callout{border:1px solid var(--hairline); background:var(--bg-raised); padding:24px 28px; margin-top:44px; font-size:14px; color:var(--muted);}
   .rg-callout b{color:var(--gold-light);}
   .fine-print-article{font-size:12px; color:#5c5648; margin-top:18px; font-style:italic;}
