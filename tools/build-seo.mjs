@@ -23,6 +23,7 @@ const RELATED = {
   "aviator-signals-prediction-bots": ["who-checks-a-slots-rng-is-fair", "how-to-verify-casino-license", "what-is-the-house-edge"],
   "baccarat-basic-strategy": ["what-is-the-house-edge", "blackjack-basic-strategy", "european-vs-american-roulette"],
   "big-bass-bonanza-rtp": ["what-is-rtp", "gates-of-olympus-rtp", "high-vs-low-volatility-slots"],
+  "el-nino-lottery-odds": ["what-is-the-house-edge", "what-is-rtp", "slot-machine-myths-hot-cold-streaks"],
   "craps-for-beginners-best-bets": ["what-is-the-house-edge", "baccarat-basic-strategy", "slots-vs-table-games-odds"],
   "deposit-limits-and-self-exclusion-tools": ["bankroll-management-101", "how-to-verify-casino-license", "slot-machine-myths-hot-cold-streaks"],
   "gates-of-olympus-rtp": ["sweet-bonanza-rtp", "sugar-rush-rtp", "high-vs-low-volatility-slots"],
@@ -40,6 +41,14 @@ const RELATED = {
   "who-checks-a-slots-rng-is-fair": ["slot-machine-myths-hot-cold-streaks", "how-to-verify-casino-license", "what-is-rtp"],
   "wolf-gold-rtp": ["what-is-rtp", "progressive-jackpots-explained", "high-vs-low-volatility-slots"],
 };
+// Páginas en portugués: archivo -> versión inglesa. Solo existen las que se
+// listan aquí; el selector de idioma y hreflang salen de esta tabla.
+const PT = {
+  "pt/index.html": "index.html",
+  "pt/blog/tabela-de-blackjack.html": "blog/blackjack-basic-strategy.html",
+};
+const PT_OF = Object.fromEntries(Object.entries(PT).map(([pt, en]) => [en, pt]));
+
 const DEFAULT_RELATED = ["what-is-rtp", "what-is-the-house-edge", "bankroll-management-101", "how-to-verify-casino-license"];
 
 const TITLES = {
@@ -50,17 +59,19 @@ const TITLES = {
 const T = {
   en: { home: "Home", eyebrow: "RELATED GUIDES", keep: "Keep reading", read: "Read the guide →" },
   es: { home: "Inicio", eyebrow: "GUÍAS RELACIONADAS", keep: "Sigue leyendo", read: "Leer la guía →" },
+  pt: { home: "Início" },
 };
 
 // Firma editorial de los artículos (seudónimo declarado en "Sobre nosotros").
 const AUTHOR = "Zoe Perks";
-const AUTHOR_PAGE = { en: "/legal/about#zoe-perks", es: "/es/legal/sobre-nosotros#zoe-perks" };
-const BY = { en: "By", es: "Por" };
+const AUTHOR_PAGE = { en: "/legal/about#zoe-perks", es: "/es/legal/sobre-nosotros#zoe-perks", pt: "/legal/about#zoe-perks" };
+const BY = { en: "By", es: "Por", pt: "Por" };
 const MONTHS_ES = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio",
   August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
 
 const isEs = (rel) => rel.startsWith("es/");
-const isPost = (rel) => /^(es\/)?blog\/(?!index\.html$)[^/]+\.html$/.test(rel);
+const isPt = (rel) => rel.startsWith("pt/");
+const isPost = (rel) => /^(es\/|pt\/)?blog\/(?!index\.html$)[^/]+\.html$/.test(rel);
 const skip = (rel) => rel.startsWith("admin/") || rel === "404.html";
 const first = (html, re) => (html.match(re) || [])[1];
 
@@ -92,7 +103,7 @@ function alternateOf(html, rel) {
   for (const m of block.matchAll(/href="([^"#]+)"/g)) {
     let { file } = resolve(m[1], rel);
     if (file === "" || file.endsWith("/")) file += "index.html";
-    if (isEs(file) !== isEs(rel) && existsSync(path.join(SRC, file))) return file;
+    if (!isPt(rel) && !isPt(file) && isEs(file) !== isEs(rel) && existsSync(path.join(SRC, file))) return file;
   }
   return null;
 }
@@ -113,7 +124,7 @@ function imageSize(file) {
 }
 
 function normalize(html, rel, ctx) {
-  const lang = isEs(rel) ? "es" : "en";
+  const lang = isPt(rel) ? "pt" : isEs(rel) ? "es" : "en";
   const t = T[lang];
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
 
@@ -135,14 +146,19 @@ function normalize(html, rel, ctx) {
   html = html.replace(/<title>([^<]*)<\/title>/, (all, s) =>
     s.length > TITLE_MAX && s.endsWith(TITLE_SUFFIX) ? `<title>${s.slice(0, -TITLE_SUFFIX.length)}</title>` : all);
 
-  // 5. hreflang recíproco EN/ES.
+  // 5. hreflang recíproco EN/ES (y PT donde exista).
   const alt = ctx.alternates.get(rel);
-  if (!noindex && alt && ctx.alternates.get(alt) === rel && !/rel="alternate" hreflang/.test(html)) {
-    const [en, es] = lang === "en" ? [rel, alt] : [alt, rel];
-    const tags = [["en", en], ["es", es], ["x-default", en]]
+  const en = lang === "pt" ? PT[rel] : lang === "en" ? rel : alt;
+  const es = en && ctx.alternates.get(en);
+  const pt = en && ctx.sources.has(PT_OF[en]) ? PT_OF[en] : null;
+  const paired = en && es && ctx.alternates.get(es) === en;
+  if (!noindex && paired && !/rel="alternate" hreflang/.test(html)) {
+    const tags = [["en", en], ["es", es], ...(pt ? [["pt", pt]] : []), ["x-default", en]]
       .map(([l, f]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${urlOf(f)}">`).join("\n");
     html = html.replace(/(<link rel="canonical"[^>]*>)/, `$1\n${tags}`);
   }
+  if (pt && lang !== "pt")
+    html = html.replace(/(<div class="lang-switch">[\s\S]*?)(\s*<\/div>)/, (_, a, z) => `${a}\n        <a href="${urlOf(pt)}">PT</a>${z}`);
 
   if (isPost(rel)) {
     const h1 = first(html, /<h1>([\s\S]*?)<\/h1>/) || "";
@@ -150,7 +166,7 @@ function normalize(html, rel, ctx) {
     if (!/class="breadcrumbs"/.test(html)) {
       html = html.replace("</header>", () =>
         `</header>\n<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="wrap"><a href="../index.html">${t.home}</a>` +
-        `<span class="sep">›</span><a href="index.html">Blog</a><span class="sep">›</span><span class="bc-current">${h1}</span></div></nav>`);
+        `<span class="sep">›</span>${lang === "pt" ? "" : `<a href="index.html">Blog</a><span class="sep">›</span>`}<span class="bc-current">${h1}</span></div></nav>`);
     }
     // Firma visible y en JSON-LD; el bot escribe el mes en inglés también en /es/.
     html = html.replace(/(<div class="article-meta">)([^<]*)(<\/div>)/, (_, a, meta, z) => {
@@ -163,7 +179,7 @@ function normalize(html, rel, ctx) {
       `"author": {"@type": "Person", "name": "${AUTHOR}", "url": "${SITE}${AUTHOR_PAGE[lang]}"}`);
 
     let extra = "";
-    if (!/class="section related"/.test(html)) {
+    if (lang !== "pt" && !/class="section related"/.test(html)) {
       const enRel = lang === "en" ? rel : alt;
       const slug = enRel ? path.basename(enRel, ".html") : "";
       const cards = (RELATED[slug] || DEFAULT_RELATED)
@@ -182,8 +198,8 @@ function normalize(html, rel, ctx) {
           `<h2>${t.keep}</h2></div><div class="related-grid">${cards.join("")}</div></div></section>\n`;
     }
     if (!/"BreadcrumbList"/.test(html)) {
-      const base = SITE + (lang === "es" ? "/es/" : "/");
-      const items = [[t.home, base], ["Blog", base + "blog/"], [h1.replace(/&amp;/g, "&"), SITE + urlOf(rel)]];
+      const base = SITE + (lang === "en" ? "/" : `/${lang}/`);
+      const items = [[t.home, base], ...(lang === "pt" ? [] : [["Blog", base + "blog/"]]), [h1.replace(/&amp;/g, "&"), SITE + urlOf(rel)]];
       extra += `<script type="application/ld+json">${JSON.stringify({
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),

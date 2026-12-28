@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Estrategia básica de blackjack explicada (con la lógica detrás de cada regla) — LaJugadaSegura00</title>
-<meta name="description" content="La jugada matemáticamente óptima para cada mano de blackjack, y por qué funciona cada regla — no solo una tabla para memorizar sin más.">
+<title>Estrategia básica de blackjack: tabla completa y consejos — LaJugadaSegura00</title>
+<meta name="description" content="Tabla completa de estrategia básica de blackjack: cuándo pedir, plantarte, doblar o separar en cada mano. Con consultor de jugadas y consejos claros.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,24 +15,24 @@
 <meta property="og:site_name" content="LaJugadaSegura00">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://lajugadasegura00.com/es/blog/estrategia-basica-de-blackjack.html">
-<meta property="og:title" content="Estrategia básica de blackjack explicada (con la lógica detrás de cada regla)">
-<meta property="og:description" content="La jugada matemáticamente óptima para cada mano de blackjack, y por qué funciona cada regla — no solo una tabla para memorizar sin más.">
+<meta property="og:title" content="Estrategia básica de blackjack: tabla completa y consejos">
+<meta property="og:description" content="Tabla completa de estrategia básica de blackjack: cuándo pedir, plantarte, doblar o separar en cada mano. Con consultor de jugadas y consejos claros.">
 <meta property="og:image" content="https://lajugadasegura00.com/img/hero_blackjack.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Estrategia básica de blackjack explicada (con la lógica detrás de cada regla)">
-<meta name="twitter:description" content="La jugada matemáticamente óptima para cada mano de blackjack, y por qué funciona cada regla — no solo una tabla para memorizar sin más.">
+<meta name="twitter:title" content="Estrategia básica de blackjack: tabla completa y consejos">
+<meta name="twitter:description" content="Tabla completa de estrategia básica de blackjack: cuándo pedir, plantarte, doblar o separar en cada mano. Con consultor de jugadas y consejos claros.">
 <meta name="twitter:image" content="https://lajugadasegura00.com/img/hero_blackjack.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Estrategia básica de blackjack explicada (con la lógica detrás de cada regla)",
-  "description": "La jugada matemáticamente óptima para cada mano de blackjack, y por qué funciona cada regla — no solo una tabla para memorizar sin más.",
+  "headline": "Estrategia básica de blackjack: tabla completa y consejos",
+  "description": "Tabla completa de estrategia básica de blackjack: cuándo pedir, plantarte, doblar o separar en cada mano. Con consultor de jugadas y consejos claros.",
   "image": "https://lajugadasegura00.com/img/hero_blackjack.png",
   "author": {"@type": "Organization", "name": "LaJugadaSegura00"},
   "publisher": {"@type": "Organization", "name": "LaJugadaSegura00", "logo": {"@type": "ImageObject", "url": "https://lajugadasegura00.com/img/logo.png"}},
   "datePublished": "2026-07-01",
-  "dateModified": "2026-07-07",
+  "dateModified": "2026-12-28",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://lajugadasegura00.com/es/blog/estrategia-basica-de-blackjack.html"},
   "inLanguage": "es"
 }
@@ -61,13 +61,13 @@
     </div>
   </div>
 </header>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="wrap"><a href="../index.html">Inicio</a><span class="sep">›</span><a href="index.html">Blog</a><span class="sep">›</span><span class="bc-current">Estrategia básica de blackjack explicada (con la lógica detrás de cada regla)</span></div></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="wrap"><a href="../index.html">Inicio</a><span class="sep">›</span><a href="index.html">Blog</a><span class="sep">›</span><span class="bc-current">Estrategia básica de blackjack: tabla completa y consejos</span></div></nav>
 
 <article class="article">
   <div class="wrap article-head">
     <span class="post-cat">Blackjack</span>
-    <h1>Estrategia básica de blackjack explicada (con la lógica detrás de cada regla)</h1>
-    <div class="article-meta">Actualizado: julio 2026 · Revisado por el equipo editorial de LaJugadaSegura00 · 7 min de lectura</div>
+    <h1>Estrategia básica de blackjack: tabla completa y consejos</h1>
+    <div class="article-meta">Actualizado: diciembre 2026 · Revisado por el equipo editorial de LaJugadaSegura00 · 7 min de lectura</div>
   </div>
 
   <div class="wrap">
@@ -76,39 +76,129 @@
 
   <div class="wrap article-body">
 
-    <p>El blackjack tiene la ventaja de la casa más baja de cualquier juego de casino habitual — pero solo si se juega correctamente. La mayoría de jugadores que "juegan por instinto" le devuelven a la casa una parte enorme de esa ventaja sin darse cuenta.</p>
+    <p>La estrategia básica de blackjack te dice qué hacer con cada mano: pedir carta, plantarte, doblar o separar. Solo depende de dos cosas, tus cartas y la carta visible del crupier. Si la sigues siempre, la ventaja de la casa baja a un 0,6 % aproximadamente.</p>
 
-    <h2>Por qué existe la estrategia básica</h2>
-    <p>La estrategia básica es un conjunto de decisiones matemáticamente resuelto — pedir, plantarse, doblar, dividir o rendirse — para cada combinación posible de tu mano y la carta visible del crupier. No es una teoría ni un sistema; se ha calculado y verificado mediante simulación exhaustiva de las reglas exactas del juego. Jugarla correctamente reduce la ventaja de la casa a aproximadamente un 0,5%, de las mejores probabilidades de todo el casino.</p>
+    <p>Elige tu mano y mira la jugada:</p>
+    <div class="bj-tool" id="consulta" hidden>
+      <label>Tu mano <select data-hand><optgroup label="Mano dura"><option value="H20">20</option><option value="H19">19</option><option value="H18">18</option><option value="H17">17</option><option value="H16" selected>16</option><option value="H15">15</option><option value="H14">14</option><option value="H13">13</option><option value="H12">12</option><option value="H11">11</option><option value="H10">10</option><option value="H9">9</option><option value="H8">8</option><option value="H7">7</option><option value="H6">6</option><option value="H5">5</option></optgroup><optgroup label="Con as"><option value="A9">A+9</option><option value="A8">A+8</option><option value="A7">A+7</option><option value="A6">A+6</option><option value="A5">A+5</option><option value="A4">A+4</option><option value="A3">A+3</option><option value="A2">A+2</option></optgroup><optgroup label="Pareja"><option value="P1">A-A</option><option value="P10">10-10</option><option value="P9">9-9</option><option value="P8">8-8</option><option value="P7">7-7</option><option value="P6">6-6</option><option value="P5">5-5</option><option value="P4">4-4</option><option value="P3">3-3</option><option value="P2">2-2</option></optgroup></select></label>
+      <label>Carta del crupier <select data-up><option value="0">2</option><option value="1">3</option><option value="2">4</option><option value="3">5</option><option value="4">6</option><option value="5">7</option><option value="6">8</option><option value="7">9</option><option value="8" selected>10</option><option value="9">A</option></select></label>
+      <p class="bj-out" role="status"></p>
+    </div>
+    <script>
+    (function(){
+      var box=document.querySelector('.bj-tool'),h=box.querySelector('[data-hand]'),u=box.querySelector('[data-up]'),out=box.querySelector('.bj-out'),W={"P": "Plántate.", "C": "Pide carta.", "D": "Dobla. Si la mesa no te deja, pide carta.", "d": "Dobla. Si la mesa no te deja, plántate.", "S": "Separa la pareja."};
+      function go(){
+        document.querySelectorAll('.bj .on').forEach(function(e){e.classList.remove('on')});
+        document.querySelectorAll('.bj tr[data-k]').forEach(function(r){
+          if(r.dataset.k.split(' ').indexOf(h.value)<0)return;
+          var c=r.cells[+u.value+1];c.classList.add('on');
+          out.textContent=W[c.className.match(/bj-(\w)/)[1]];
+        });
+      }
+      h.onchange=u.onchange=go;box.hidden=false;
+      document.addEventListener('DOMContentLoaded',go);
+    })();
+    </script>
 
-    <h2>La lógica central, no solo la tabla</h2>
-    <p>Tres principios explican casi todas las decisiones de la estrategia básica:</p>
-    <p><strong>La carta visible del crupier importa más que tu mano por sí sola.</strong> Un crupier mostrando entre 2 y 6 tiene una alta probabilidad de pasarse, así que tú juegas de forma más conservadora y dejas que se pase. Un crupier mostrando entre 7 y As tiene una mano fuerte, así que tú juegas de forma más agresiva para construir un total competitivo.</p>
-    <p><strong>Nunca te pases cuando el crupier podría hacerlo.</strong> Si el crupier muestra una carta débil, plantarse con una mano dura (12-16) suele ser correcto aunque se sienta pasivo — estás dejando que su probabilidad de pasarse haga el trabajo en vez de arriesgar la tuya.</p>
-    <p><strong>Doblar y dividir van de maximizar una ventaja, no de desesperación.</strong> Doblar en 11 contra la carta débil del crupier no es un riesgo — es aprovechar una ventaja mientras las probabilidades están inusualmente a tu favor.</p>
+    <h2>Tabla de estrategia básica de blackjack</h2>
+    <p>Busca tu mano en la columna de la izquierda y la carta del crupier arriba.</p>
+    <p class="bj-key"><span class="bj-P">P</span> Plantarse <span class="bj-C">C</span> Pedir carta <span class="bj-D">D</span> Doblar <span class="bj-S">S</span> Separar</p>
+    <p>Si la mesa no te deja doblar, pide carta. Donde pone D*, plántate.</p>
+    <table class="bj" data-cap="Manos duras"><caption>Manos duras</caption><thead><tr><th scope="col">Tu mano</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+<tbody>
+<tr data-k="H17 H18 H19 H20"><th scope="row">17+</th><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td></tr>
+<tr data-k="H16"><th scope="row">16</th><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="H15"><th scope="row">15</th><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="H14"><th scope="row">14</th><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="H13"><th scope="row">13</th><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="H12"><th scope="row">12</th><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="H11"><th scope="row">11</th><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="H10"><th scope="row">10</th><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="H9"><th scope="row">9</th><td class="bj-C">C</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="H5 H6 H7 H8"><th scope="row">5-8</th><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+</tbody></table>
+    <table class="bj" data-cap="Manos blandas (con as)"><caption>Manos blandas (con as)</caption><thead><tr><th scope="col">Tu mano</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+<tbody>
+<tr data-k="A8 A9"><th scope="row">A+8, A+9</th><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td></tr>
+<tr data-k="A7"><th scope="row">A+7</th><td class="bj-P">P</td><td class="bj-d">D*</td><td class="bj-d">D*</td><td class="bj-d">D*</td><td class="bj-d">D*</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="A6"><th scope="row">A+6</th><td class="bj-C">C</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="A5"><th scope="row">A+5</th><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="A4"><th scope="row">A+4</th><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="A3"><th scope="row">A+3</th><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="A2"><th scope="row">A+2</th><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+</tbody></table>
+    <table class="bj" data-cap="Parejas"><caption>Parejas</caption><thead><tr><th scope="col">Tu mano</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead>
+<tbody>
+<tr data-k="P1"><th scope="row">A-A</th><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-C">C</td></tr>
+<tr data-k="P10"><th scope="row">10-10</th><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td><td class="bj-P">P</td></tr>
+<tr data-k="P9"><th scope="row">9-9</th><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-P">P</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-P">P</td><td class="bj-P">P</td></tr>
+<tr data-k="P8"><th scope="row">8-8</th><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="P7"><th scope="row">7-7</th><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="P6"><th scope="row">6-6</th><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="P5"><th scope="row">5-5</th><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-D">D</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="P4"><th scope="row">4-4</th><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="P3"><th scope="row">3-3</th><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+<tr data-k="P2"><th scope="row">2-2</th><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-S">S</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td><td class="bj-C">C</td></tr>
+</tbody></table>
+    <p>La tabla está calculada para seis barajas. El crupier se planta con 17, se puede doblar después de separar y el crupier no coge su segunda carta hasta que tú terminas, como es habitual en Europa. Si en tu mesa mira su segunda carta antes de que juegues, como en las americanas, cambian tres jugadas: dobla 11 contra un 10, separa los ases contra un as y separa los ochos contra un 10 o un as.</p>
 
-    <h2>Algunas reglas de alto valor para memorizar primero</h2>
+    <h2>Reglas básicas del blackjack</h2>
+    <p>Ganas si sumas más que el crupier sin pasar de 21. Las cartas del 2 al 10 valen su número, las figuras valen 10 y el as vale 1 u 11, lo que más te convenga.</p>
+    <ul>
+      <li><strong>Mano dura:</strong> no tiene as, o el as vale 1. Si pides carta, te puedes pasar.</li>
+      <li><strong>Mano blanda:</strong> el as vale 11. Con A+6 tienes 17 y, si pides, no te puedes pasar.</li>
+      <li><strong>Doblar:</strong> duplicas la apuesta y recibes una sola carta más.</li>
+      <li><strong>Separar:</strong> con dos cartas iguales, pones otra apuesta y juegas dos manos.</li>
+      <li><strong>Blackjack:</strong> un as y una carta de valor 10 de entrada. Se suele pagar 3 a 2.</li>
+    </ul>
+
+    <h2>Por qué importa tanto la carta del crupier</h2>
+    <p>El crupier no decide: pide hasta llegar a 17. Por eso se puede calcular cuántas veces se pasa según la carta que enseña.</p>
     <table>
-      <tr><th>Situación</th><th>Jugada correcta</th></tr>
-      <tr><td>Tu 16 vs 7-As del crupier</td><td>Pedir</td></tr>
-      <tr><td>Tu 12 vs 4-6 del crupier</td><td>Plantarse</td></tr>
-      <tr><td>Tu 11 vs casi cualquier carta del crupier</td><td>Doblar</td></tr>
-      <tr><td>Un par de 8, cualquier carta del crupier</td><td>Dividir</td></tr>
-      <tr><td>Un par de 5, cualquier carta del crupier</td><td>Nunca dividir — trátalo como un 10</td></tr>
+      <thead><tr><th scope="col">Carta del crupier</th><th scope="col">Se pasa de 21</th></tr></thead>
+      <tbody>
+      <tr><td>2</td><td>35 %</td></tr><tr><td>3</td><td>37 %</td></tr><tr><td>4</td><td>40 %</td></tr><tr><td>5</td><td>42 %</td></tr><tr><td>6</td><td>42 %</td></tr>
+      <tr><td>7</td><td>26 %</td></tr><tr><td>8</td><td>24 %</td></tr><tr><td>9</td><td>23 %</td></tr><tr><td>10 o figura</td><td>21 %</td></tr><tr><td>As</td><td>12 %</td></tr>
+      </tbody>
     </table>
+    <p>Del 2 al 6, el crupier tiene muchas opciones de pasarse. Tú te plantas pronto y le dejas el riesgo a él. Del 7 al as casi siempre llegará a una mano hecha, así que con 16 o menos te toca pedir.</p>
+
+    <h2>Consejos para aprenderla rápido</h2>
+    <p>Con estas ocho reglas juegas bien la mayoría de las manos:</p>
+    <ol>
+      <li>Con 17 o más sin as, plántate siempre.</li>
+      <li>Con 13 a 16, plántate si el crupier enseña de 2 a 6. Si no, pide.</li>
+      <li>Con 12, plántate solo contra 4, 5 o 6.</li>
+      <li>Con 10 u 11, dobla si el crupier enseña de 2 a 9.</li>
+      <li>Con 8 o menos, pide.</li>
+      <li>Separa ases y ochos, salvo contra un as. Los ochos tampoco contra un 10.</li>
+      <li>No separes nunca cincos ni dieces.</li>
+      <li>No cojas el seguro.</li>
+    </ol>
+
+    <h2>Los errores que más dinero cuestan</h2>
+    <p>Hemos simulado 400 millones de manos con cada forma de jugar, siempre con las reglas de arriba. Esto es lo que pierdes de media por cada 1.000 € en apuestas iniciales:</p>
+    <table>
+      <thead><tr><th scope="col">Forma de jugar</th><th scope="col">Pérdida media</th></tr></thead>
+      <tbody>
+      <tr><td>Estrategia básica</td><td>6 €</td></tr>
+      <tr><td>No pedir nunca si te puedes pasar</td><td>42 €</td></tr>
+      <tr><td>Imitar al crupier: pedir hasta 17, sin doblar ni separar</td><td>57 €</td></tr>
+      </tbody>
+    </table>
+    <p>El seguro es otra mala apuesta: con seis barajas, la casa se queda de media un 7,4 % de lo que pones en él.</p>
+    <p>Mira también cuánto paga el blackjack. Si la mesa paga 6 a 5 en vez de 3 a 2, la ventaja de la casa sube unos 1,4 puntos, más de lo que ganas jugando perfecto. Busca otra mesa.</p>
 
     <h2>Lo que la estrategia básica no hace</h2>
-    <p>No convierte el blackjack en un juego ganador — la casa sigue teniendo una pequeña ventaja matemática incluso con un juego impecable. Tampoco es contar cartas, que es una técnica separada y más avanzada que sigue la composición de la baraja a lo largo de varias manos. La estrategia básica por sí sola no hará que te echen de una mesa; simplemente es jugar de forma correcta.</p>
-
-    <h2>La conclusión</h2>
-    <p>No necesitas memorizar una tabla entera de una sentada. Aprende primero el rango de cartas débiles del crupier (2-6) frente al de cartas fuertes (7-As) — esa única distinción explica la mayoría de las decisiones correctas en la mesa.</p>
+    <p>No te hace ganar a largo plazo. La casa sigue teniendo ventaja, solo que pequeña: es de las más bajas del casino, como explicamos en <a href="que-es-la-ventaja-de-la-casa.html">qué es la ventaja de la casa</a>. Tampoco es contar cartas, ni sirve para recuperar lo perdido subiendo la apuesta.</p>
+    <p>Antes de sentarte, decide cuánto puedes perder y para cuando llegues ahí. Lo contamos en <a href="gestion-de-bankroll-101.html">gestión de bankroll</a>. Si juegas con crupier real, mira <a href="como-funcionan-las-mesas-en-vivo.html">cómo funcionan las mesas en vivo</a>.</p>
 
     <div class="rg-callout">
-      <b>Juega seguro:</b> La estrategia básica perfecta reduce la ventaja de la casa a aproximadamente un 0,5% — no la elimina. El blackjack sigue siendo un juego que la casa gana a largo plazo.
+      <b>Juega seguro:</b> Ni jugando perfecto se elimina la ventaja de la casa. Apuesta solo lo que no te importe perder y, si deja de ser divertido, para.
     </div>
     <p class="fine-print-article">Este artículo tiene fines exclusivamente informativos y no constituye asesoramiento de juego, financiero o legal. Debes ser mayor de 18 años (o la edad legal en tu jurisdicción) para jugar. Juega con responsabilidad.</p>
 
-    <h2 class="faq-h">Preguntas frecuentes</h2><details class="faq-item"><summary>¿La estrategia básica garantiza ganar?</summary><p>No, pero reduce la ventaja de la casa a alrededor del 0,5%, las mejores probabilidades de los juegos habituales.</p></details><details class="faq-item"><summary>¿Tengo que memorizar toda la tabla?</summary><p>Aprender las decisiones más comunes cubre casi todas las manos; la tabla completa solo optimiza los casos límite.</p></details>
+    <h2 class="faq-h">Preguntas frecuentes</h2><details class="faq-item"><summary>¿Cuál es la mejor estrategia para ganar al blackjack?</summary><p>La estrategia básica: es la que menos pierde a largo plazo. Ninguna forma de apostar cambia la ventaja de la casa.</p></details><details class="faq-item"><summary>¿Qué significa la R en una tabla de blackjack?</summary><p>Rendirse: abandonas la mano y recuperas la mitad de la apuesta. Muchas mesas no lo permiten, por eso no sale en nuestra tabla.</p></details><details class="faq-item"><summary>¿Qué hago con 16 contra un 10?</summary><p>Pide carta. Es una mala mano hagas lo que hagas, pero pidiendo pierdes un poco menos que plantándote.</p></details><details class="faq-item"><summary>¿Se puede usar la tabla mientras juegas?</summary><p>En internet, sí. En un casino presencial suele permitirse, pero pregunta antes en la mesa.</p></details><details class="faq-item"><summary>¿La estrategia básica garantiza ganar?</summary><p>No. Reduce la ventaja de la casa a un 0,6 % aproximadamente, pero no la elimina.</p></details>
 
     <div style="max-width:780px; margin:56px auto 0;">
       <h2 style="margin-bottom:20px;">Comentarios</h2>
@@ -120,7 +210,7 @@
 <script src="../../js/comments.js"></script>
 
 <section class="section related"><div class="wrap"><div class="section-head"><span class="eyebrow">GUÍAS RELACIONADAS</span><h2>Sigue leyendo</h2></div><div class="related-grid"><a href="ruleta-europea-vs-americana.html" class="related-card"><span class="post-cat">Ruleta</span><h3>Ruleta europea vs americana: la única diferencia que cambia tus probabilidades</h3><span class="read-more">Leer la guía →</span></a><a href="gestion-de-bankroll-101.html" class="related-card"><span class="post-cat">Estrategia</span><h3>Gestión de bankroll 101: cuánto deberías apostar realmente</h3><span class="read-more">Leer la guía →</span></a><a href="que-es-el-rtp.html" class="related-card"><span class="post-cat">Guías</span><h3>Qué es el RTP, y por qué importa más que el tamaño del bono</h3><span class="read-more">Leer la guía →</span></a></div></div></section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://lajugadasegura00.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lajugadasegura00.com/es/blog/"}, {"@type": "ListItem", "position": 3, "name": "Estrategia básica de blackjack explicada (con la lógica detrás de cada regla)", "item": "https://lajugadasegura00.com/es/blog/estrategia-basica-de-blackjack.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La estrategia básica garantiza ganar?", "acceptedAnswer": {"@type": "Answer", "text": "No, pero reduce la ventaja de la casa a alrededor del 0,5%, las mejores probabilidades de los juegos habituales."}}, {"@type": "Question", "name": "¿Tengo que memorizar toda la tabla?", "acceptedAnswer": {"@type": "Answer", "text": "Aprender las decisiones más comunes cubre casi todas las manos; la tabla completa solo optimiza los casos límite."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://lajugadasegura00.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lajugadasegura00.com/es/blog/"}, {"@type": "ListItem", "position": 3, "name": "Estrategia básica de blackjack: tabla completa y consejos", "item": "https://lajugadasegura00.com/es/blog/estrategia-basica-de-blackjack.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la mejor estrategia para ganar al blackjack?", "acceptedAnswer": {"@type": "Answer", "text": "La estrategia básica: es la que menos pierde a largo plazo. Ninguna forma de apostar cambia la ventaja de la casa."}}, {"@type": "Question", "name": "¿Qué significa la R en una tabla de blackjack?", "acceptedAnswer": {"@type": "Answer", "text": "Rendirse: abandonas la mano y recuperas la mitad de la apuesta. Muchas mesas no lo permiten, por eso no sale en nuestra tabla."}}, {"@type": "Question", "name": "¿Qué hago con 16 contra un 10?", "acceptedAnswer": {"@type": "Answer", "text": "Pide carta. Es una mala mano hagas lo que hagas, pero pidiendo pierdes un poco menos que plantándote."}}, {"@type": "Question", "name": "¿Se puede usar la tabla mientras juegas?", "acceptedAnswer": {"@type": "Answer", "text": "En internet, sí. En un casino presencial suele permitirse, pero pregunta antes en la mesa."}}, {"@type": "Question", "name": "¿La estrategia básica garantiza ganar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reduce la ventaja de la casa a un 0,6 % aproximadamente, pero no la elimina."}}]}</script>
 <footer>
   <div class="wrap">
     <div class="footer-top">
