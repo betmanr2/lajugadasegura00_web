@@ -186,6 +186,35 @@
   .bj-tool label{font-size:14px; color:var(--muted);}
   .bj-tool select{margin-left:8px; background:var(--bg); color:var(--cream); border:1px solid var(--hairline); padding:10px 12px; font:inherit; font-size:16px;}
   .article-body .bj-out{flex-basis:100%; margin:0; font-size:20px; font-weight:600; color:var(--gold-light);}
+  .bt{border:1px solid var(--gold); background:var(--bg-raised); padding:22px; margin:0 0 32px;}
+  .bt [hidden]{display:none !important;}
+  .bt button{font:inherit; font-size:15px; cursor:pointer; color:var(--cream); background:transparent; border:1px solid #6b5a2c; border-radius:8px; min-height:44px; padding:8px 14px;}
+  .bt button:focus-visible{outline:3px solid #fff; outline-offset:2px;}
+  .bt-modes{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+  .bt .bt-modes button{font-size:14px; padding:6px 12px;}
+  .bt .bt-modes button[aria-pressed="true"]{background:var(--gold); color:#0D0A08; border-color:var(--gold); font-weight:600;}
+  .bt-table{background:#12301F; border-radius:12px; padding:18px; display:grid; gap:18px;}
+  .article-body .bt-lab{margin:0 0 8px; font-size:14px; color:#DCE8DF;}
+  .bt-cards{display:flex; gap:10px;}
+  .bt-card{width:64px; height:90px; border-radius:8px; background:#FBF7EC; color:#1B1712; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; font-size:26px;}
+  .bt-card.red{color:#B3202A;}
+  .bt-gap{background:transparent; border:2px dashed #4F7A60;}
+  .bt-acts{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0;}
+  .bt .bt-acts button{font-weight:600; background:#241C10;}
+  .bt .bt-acts button:hover:not(:disabled){background:#3A2D16;}
+  .bt .bt-acts button:disabled{opacity:.4; cursor:default;}
+  .bt .bt-acts button.good{opacity:1; background:#1F6B45; border-color:#4FBF87; color:#fff;}
+  .bt .bt-acts button.bad{opacity:1; background:#7A2424; border-color:#D66; color:#fff;}
+  .article-body .bt-msg{font-size:18px; font-weight:600; margin:0 0 12px; color:var(--cream);}
+  .article-body .bt-msg.good{color:#7ED9AC;} .article-body .bt-msg.bad{color:#F2A3A3;}
+  .article-body .bt-per{font-size:14px; color:var(--muted); margin:0 0 6px;}
+  .article-body .bt-ev{list-style:none; padding:0; margin:0 0 18px; max-width:300px;}
+  .article-body .bt-ev li{display:flex; justify-content:space-between; margin:0; padding:5px 0; border-bottom:1px solid var(--hairline); font-variant-numeric:tabular-nums;}
+  .article-body .bt-ev li.good{color:#7ED9AC;}
+  .bt .bt-next{background:var(--gold); color:#0D0A08; font-weight:600; border-color:var(--gold);}
+  .article-body .bt-score{margin:18px 0 0; font-size:15px;}
+  .article-body .bt-keys{margin:6px 0 0; font-size:13px; color:var(--muted);}
+  @media (max-width:560px){.bt{padding:16px;} .bt-acts{grid-template-columns:1fr 1fr;} .bt-keys{display:none;} body:has(.bt) > a[aria-label="Telegram"]{display:none !important;}}
   .rg-callout{border:1px solid var(--hairline); background:var(--bg-raised); padding:24px 28px; margin-top:44px; font-size:14px; color:var(--muted);}
   .rg-callout b{color:var(--gold-light);}
   .fine-print-article{font-size:12px; color:#5c5648; margin-top:18px; font-style:italic;}
