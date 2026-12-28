@@ -157,7 +157,7 @@ class AgeGate {
     const leave = es ? "Salir" : "Leave";
     const rg = es ? "Juega con responsabilidad." : "Please gamble responsibly.";
     const g =
-      '<div id="lgs-agegate" style="position:fixed;inset:0;z-index:100000;' +
+      '<div id="lgs-agegate" role="dialog" aria-modal="true" aria-labelledby="lgs-age-title" style="position:fixed;inset:0;z-index:100000;' +
       "background:rgba(5,4,3,.94);display:flex;align-items:center;justify-content:center;" +
       'padding:24px;font-family:Inter,system-ui,-apple-system,sans-serif;">' +
       '<div style="max-width:460px;text-align:center;background:#141009;' +
@@ -165,7 +165,7 @@ class AgeGate {
       '<div style="width:64px;height:64px;border-radius:50%;background:#C9A227;color:#1a1400;' +
       "font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;" +
       'margin:0 auto 20px;">18+</div>' +
-      '<h2 style="font-family:Georgia,serif;color:#F3E9D2;font-size:22px;margin:0 0 12px;">' + title + "</h2>" +
+      '<p id="lgs-age-title" style="font-family:Georgia,serif;font-weight:700;color:#F3E9D2;font-size:22px;margin:0 0 12px;">' + title + "</p>" +
       '<p style="color:#8C8272;font-size:15px;line-height:1.6;margin:0 0 24px;">' + body + "</p>" +
       '<div style="display:flex;flex-direction:column;gap:10px;">' +
       '<button id="lgs-age-yes" style="background:#C9A227;color:#1a1400;border:none;' +
@@ -388,6 +388,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    // Una sola URL por página: www -> dominio principal y /x.html -> /x, con
+    // 301. (Por defecto Cloudflare quita el .html con un 307 temporal.)
+    if (request.method === "GET" || request.method === "HEAD") {
+      const target = new URL(url);
+      if (target.hostname === "www.lajugadasegura00.com") target.hostname = "lajugadasegura00.com";
+      target.pathname = path.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "");
+      if (target.href !== url.href) return Response.redirect(target.href, 301);
+    }
 
     // País del visitante (Cloudflare lo inyecta). "XX"/undefined => sin dato.
     const country =

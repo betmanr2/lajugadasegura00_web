@@ -2,8 +2,14 @@
   "name": "lajugadasegura00web",
   "compatibility_date": "2026-07-01",
   "main": "worker/index.js",
+  // Genera dist/ a partir de public/ con el SEO normalizado.
+  "build": {
+    "command": "node tools/build-seo.mjs",
+    "watch_dir": ["public", "worker"]
+  },
   "assets": {
-    "directory": "public",
+    "directory": "dist",
+    "not_found_handling": "404-page",
     "binding": "ASSETS",
     // Ejecuta el Worker ANTES de servir archivos estáticos, para que el
     // geo-bloqueo se aplique también a páginas reales como offers/offers.html.
