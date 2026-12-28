@@ -20,6 +20,7 @@ const TITLE_MAX = 60;
 // Enlaces "Sigue leyendo" por artículo (slugs en inglés; el español se deduce
 // del selector de idioma). Un artículo que no esté aquí usa DEFAULT_RELATED.
 const RELATED = {
+  "aviator-signals-prediction-bots": ["who-checks-a-slots-rng-is-fair", "how-to-verify-casino-license", "what-is-the-house-edge"],
   "baccarat-basic-strategy": ["what-is-the-house-edge", "blackjack-basic-strategy", "european-vs-american-roulette"],
   "big-bass-bonanza-rtp": ["what-is-rtp", "gates-of-olympus-rtp", "high-vs-low-volatility-slots"],
   "craps-for-beginners-best-bets": ["what-is-the-house-edge", "baccarat-basic-strategy", "slots-vs-table-games-odds"],
