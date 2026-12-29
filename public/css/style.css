@@ -185,6 +185,8 @@
   .bj-tool[hidden]{display:none;}
   .bj-tool label{font-size:14px; color:var(--muted);}
   .bj-tool select{margin-left:8px; background:var(--bg); color:var(--cream); border:1px solid var(--hairline); padding:10px 12px; font:inherit; font-size:16px;}
+  .bj-tool input{display:block; margin-top:6px; width:150px; background:var(--bg); color:var(--cream); border:1px solid var(--hairline); padding:10px 12px; font:inherit; font-size:16px;}
+  .article-body .rl-tool table{margin:0;} .article-body .rl-tool td{font-size:17px; font-weight:600;} .article-body .rl-note{flex-basis:100%; margin:0; font-size:13px; color:var(--muted);}
   .article-body .bj-out{flex-basis:100%; margin:0; font-size:20px; font-weight:600; color:var(--gold-light);}
   .bt{border:1px solid var(--gold); background:var(--bg-raised); padding:22px; margin:0 0 32px;}
   .bt [hidden]{display:none !important;}
